@@ -21,7 +21,16 @@ const originals = [
 ] as const;
 
 // Add a link here only after verifying that it opens the matching published post.
-const originalPosts: Record<string, string> = {};
+const originalPosts = [
+  ["maryam shadman-pajouh", "https://www.linkedin.com/posts/leadership-conference-forum_dr-maryam-shadman-pajouh-reminds-us-that-activity-7538535925451104257-txI2"],
+  ["richard o'neill", "https://www.linkedin.com/posts/leadership-conference-forum_leadershipconferenceforum-lcfleadershipvoices-activity-7538173530379759616-JHWi"],
+  ["huw roberts", "https://www.linkedin.com/posts/leadership-conference-forum_leadershipconferenceforum-lcfleadershipvoices-activity-7536723941084626945-MrFx"],
+  ["wade tovey", "https://www.linkedin.com/posts/leadership-conference-forum_leadershipconferenceforum-lcfleadershipvoices-activity-7536361535590449154-VTHA"],
+  ["imran anwar", "https://www.linkedin.com/posts/leadership-conference-forum_leadershipconferenceforum-lcfleadershipvoices-activity-7535999123154587648-EADC"],
+  ["kate o'sullivan", "https://www.linkedin.com/posts/leadership-conference-forum_leadershipconferenceforum-lcfleadershipvoices-activity-7535636756033986560-8jpQ"],
+  ["michael nicholas", "https://www.linkedin.com/posts/leadership-conference-forum_leadershipconferenceforum-lcfleadershipvoices-activity-7534187242378952705-s875"],
+  ["leslie morley", "https://www.linkedin.com/posts/leadership-conference-forum_leadershipconferenceforum-lcfleadershipvoices-activity-7533824900336144386--MK6"],
+] as const;
 
 function normalise(value: string) {
   return value.toLocaleLowerCase("en-GB").replace(/[‘’]/g, "'").replace(/\s+/g, " ").trim();
@@ -33,7 +42,7 @@ function artworkFor(name: string) {
 
 function VoiceCard({ voice }: { voice: PublicQuote }) {
   const art = artworkFor(voice.name);
-  const linkedInPost = originalPosts[voice.id];
+  const linkedInPost = originalPosts.find(([name]) => normalise(voice.name).includes(name))?.[1];
   const portrait = voice.image?.startsWith("https://") ? voice.image : undefined;
   return (
     <article className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm">
