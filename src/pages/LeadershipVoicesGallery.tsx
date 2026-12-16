@@ -6,6 +6,8 @@ const linkedInCompany = "https://www.linkedin.com/company/leadership-conference-
 const pageSize = 9;
 
 const originals = [
+  ["pascal fintoni", "/lcf-voices-pascal-fintoni.jpg"],
+  ["simon clayton", "/lcf-voices-simon-clayton.jpg"],
   ["andy hadfield", "/lcf-voices-andy-hadfield.png"],
   ["ngozi lyn cole", "/lcf-voices-ngozi-lyn-cole.jpg"],
   ["david d'souza", "/lcf-voices-david-dsouza.jpg"],
@@ -30,6 +32,8 @@ const originals = [
 
 // Add a link here only after verifying that it opens the matching published post.
 const originalPosts = [
+  ["pascal fintoni", "https://www.linkedin.com/feed/update/urn:li:activity:7526932545867915266"],
+  ["simon clayton", "https://www.linkedin.com/feed/update/urn:li:activity:7528011668115591169"],
   ["ngozi lyn cole", "https://www.linkedin.com/feed/update/urn:li:activity:7533462462319321088"],
   ["david d'souza", "https://www.linkedin.com/feed/update/urn:li:activity:7531650466775015424"],
   ["maria bostock", "https://www.linkedin.com/feed/update/urn:li:activity:7531288176909545473"],
