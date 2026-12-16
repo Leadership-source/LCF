@@ -303,27 +303,15 @@ function AboutPhoto() {
   return (
     <figure
       id="about-photo"
-      className="relative isolate w-full min-w-0 overflow-hidden rounded-xl border border-orange-100 bg-[#fff9f3] shadow-md md:flex-1 lg:w-[700px]"
-      style={{ background: "linear-gradient(145deg, #fff9f0 0%, #f3ebf9 68%, #eadbf3 100%)" }}
+      className="w-full min-w-0 overflow-hidden rounded-xl border border-orange-100 shadow-md md:flex-1 lg:w-[700px]"
     >
       <img
-        aria-hidden="true"
-        alt=""
-        src="/lcf-homepage-supplied-logo.jpg"
-        className="pointer-events-none absolute left-[4%] top-[11%] h-auto w-[29%] select-none opacity-80 mix-blend-multiply blur-[1.5px]"
-      />
-      <img
         src="/lcf-homepage-original-photo.png"
-        alt="Two people standing together"
+        alt="Two people standing together at an event"
         width={1000}
-        height={581}
+        height={582}
         decoding="async"
-        className="relative block h-auto w-full"
-        style={{
-          maskImage: "url(/lcf-homepage-photo-mask.png)",
-          maskSize: "100% 100%",
-          maskRepeat: "no-repeat",
-        }}
+        className="block h-auto w-full"
       />
     </figure>
   );
