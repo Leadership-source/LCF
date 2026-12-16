@@ -293,73 +293,39 @@ export function AboutSection() {
           </Link>
         </div>
 
-        <FeaturedLeadershipVoices />
+        <AboutPhoto />
       </div>
     </section>
   );
 }
 
-const featuredLeadershipVoices = [
-  {
-    name: "Ammar Mirza CBE",
-    role: "Executive Chair, AmmarM Group",
-    image: "/ammar-mirza-leadership-quote.jpg",
-    paragraphs: [
-      "Leadership isn’t about the position you hold, but the difference you make. It’s about inspiring others, creating opportunities and empowering people to realise their potential.",
-      "True leadership is measured not by how many people follow you, but by how many you help to lead, succeed and make a difference themselves.",
-    ],
-  },
-];
-
-function FeaturedLeadershipVoices() {
+function AboutPhoto() {
   return (
-    <section
-      aria-labelledby="featured-leadership-voices"
-      className="w-full min-w-0 md:flex-1 lg:w-[700px]"
+    <figure
+      id="about-photo"
+      className="relative isolate w-full min-w-0 overflow-hidden rounded-xl border border-orange-100 bg-[#fff9f3] shadow-md md:flex-1 lg:w-[700px]"
+      style={{ background: "linear-gradient(145deg, #fff9f0 0%, #f3ebf9 68%, #eadbf3 100%)" }}
     >
-      <h3
-        id="featured-leadership-voices"
-        className="mb-4 text-sm font-bold uppercase tracking-wider text-orange-700"
-      >
-        Leadership Voices
-      </h3>
-      <div className="space-y-4">
-        {featuredLeadershipVoices.map(({ name, role, paragraphs, image }) => image ? (
-          <figure key={name} className="overflow-hidden rounded-xl border border-orange-100 shadow-sm">
-            <a href={image} target="_blank" rel="noopener noreferrer" aria-label={`View ${name}’s quote graphic at full size (opens in a new tab)`}>
-              <img
-                src={image}
-                alt={`Leadership quote by ${name}, ${role}`}
-                loading="lazy"
-                decoding="async"
-                width={1491}
-                height={1055}
-                className="block h-auto w-full"
-              />
-            </a>
-            <figcaption className="sr-only">
-              {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            </figcaption>
-          </figure>
-        ) : (
-          <figure
-            key={name}
-            className="rounded-xl border border-orange-100 bg-orange-50/70 p-5 shadow-sm sm:p-6"
-          >
-            <QuoteIcon aria-hidden="true" size={22} className="mb-3 text-orange-700" />
-            <blockquote className="space-y-3 text-base leading-relaxed text-gray-900">
-              {paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </blockquote>
-            <figcaption className="mt-4 border-t border-orange-200 pt-3 text-sm">
-              <p className="font-semibold text-purple-950">{name}</p>
-              <p className="mt-1 text-gray-700">{role}</p>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
+      <img
+        aria-hidden="true"
+        alt=""
+        src="/lcf-homepage-supplied-logo.jpg"
+        className="pointer-events-none absolute left-[4%] top-[11%] h-auto w-[29%] select-none opacity-80 mix-blend-multiply blur-[1.5px]"
+      />
+      <img
+        src="/lcf-homepage-original-photo.png"
+        alt="Two people standing together"
+        width={1000}
+        height={581}
+        decoding="async"
+        className="relative block h-auto w-full"
+        style={{
+          maskImage: "url(/lcf-homepage-photo-mask.png)",
+          maskSize: "100% 100%",
+          maskRepeat: "no-repeat",
+        }}
+      />
+    </figure>
   );
 }
 
