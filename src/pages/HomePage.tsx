@@ -309,13 +309,6 @@ const featuredLeadershipVoices = [
       "True leadership is measured not by how many people follow you, but by how many you help to lead, succeed and make a difference themselves.",
     ],
   },
-  {
-    name: "Professor Mark Simpson",
-    role: "Vice-Chancellor and Chief Executive, Teesside University",
-    paragraphs: [
-      "The most effective leaders inspire confidence, build strong relationships and create opportunities for others to succeed.",
-    ],
-  },
 ];
 
 function FeaturedLeadershipVoices() {
