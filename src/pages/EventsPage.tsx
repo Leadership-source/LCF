@@ -138,6 +138,20 @@ export function UpcomingEvents() {
               <CalendarDays aria-hidden="true" size={18} className="shrink-0 text-orange-700" />
               <span><time dateTime="2027-03-04">Thursday 4 March 2027</time> (provisional)</span>
             </p>
+            <a
+              href="/lcf-launch-save-the-date-orange.png"
+              className="mt-5 block max-w-md overflow-hidden rounded-xl border border-orange-200 bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700"
+              aria-label="View the LCF Official Launch save-the-date flyer at full size"
+            >
+              <img
+                src="/lcf-launch-save-the-date-orange.png"
+                alt="LCF Official Launch save-the-date flyer for Thursday 4 March 2027, provisional"
+                width={1312}
+                height={1861}
+                decoding="async"
+                className="block h-auto w-full"
+              />
+            </a>
           </article>
         )}
         {isLoading ? (
