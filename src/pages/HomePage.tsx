@@ -247,10 +247,10 @@ export function AboutSection() {
       ref={sectionRef}
       className="overflow-x-hidden bg-white px-4 py-10 md:px-8 lg:px-12"
     >
-      <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-12 md:flex-row">
+      <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10">
         {/* Left Content */}
         <div
-          className={`w-auto lg:w-[700px] space-y-4 transition-all duration-700 md:space-y-6 ${
+          className={`min-w-0 space-y-4 transition-all duration-700 md:space-y-6 ${
             isInView ? "translate-x-0 opacity-100" : "-translate-x-16 opacity-0"
           }`}
         >
@@ -303,7 +303,7 @@ function AboutPhoto() {
   return (
     <figure
       id="about-photo"
-      className="w-full min-w-0 overflow-hidden rounded-xl border border-orange-100 shadow-md md:flex-1 lg:w-[700px]"
+      className="w-full min-w-0 overflow-hidden rounded-xl border border-orange-100 shadow-md"
     >
       <img
         src="/lcf-homepage-original-photo.png"
