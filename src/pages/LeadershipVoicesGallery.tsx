@@ -6,6 +6,12 @@ const linkedInCompany = "https://www.linkedin.com/company/leadership-conference-
 const pageSize = 9;
 
 const originals = [
+  ["andy hadfield", "/lcf-voices-andy-hadfield.png"],
+  ["ngozi lyn cole", "/lcf-voices-ngozi-lyn-cole.jpg"],
+  ["david d'souza", "/lcf-voices-david-dsouza.jpg"],
+  ["maria bostock", "/lcf-voices-maria-bostock.jpg"],
+  ["jonathan eaton", "/lcf-voices-jonathan-eaton.jpg"],
+  ["juliet sanders", "/lcf-voices-juliet-sanders.jpg"],
   ["kate o'sullivan", "/lcf-voices-kate-osullivan.jpg"],
   ["maryam shadman-pajouh", "/lcf-voices-maryam-shadman-pajouh.jpg"],
   ["ammar mirza", "/ammar-mirza-leadership-quote.jpg"],
@@ -24,6 +30,11 @@ const originals = [
 
 // Add a link here only after verifying that it opens the matching published post.
 const originalPosts = [
+  ["ngozi lyn cole", "https://www.linkedin.com/feed/update/urn:li:activity:7533462462319321088"],
+  ["david d'souza", "https://www.linkedin.com/feed/update/urn:li:activity:7531650466775015424"],
+  ["maria bostock", "https://www.linkedin.com/feed/update/urn:li:activity:7531288176909545473"],
+  ["jonathan eaton", "https://www.linkedin.com/feed/update/urn:li:activity:7530563426062872579"],
+  ["juliet sanders", "https://www.linkedin.com/feed/update/urn:li:activity:7529122705397211136"],
   ["maryam shadman-pajouh", "https://www.linkedin.com/posts/leadership-conference-forum_dr-maryam-shadman-pajouh-reminds-us-that-activity-7538535925451104257-txI2"],
   ["richard o'neill", "https://www.linkedin.com/posts/leadership-conference-forum_leadershipconferenceforum-lcfleadershipvoices-activity-7538173530379759616-JHWi"],
   ["huw roberts", "https://www.linkedin.com/posts/leadership-conference-forum_leadershipconferenceforum-lcfleadershipvoices-activity-7536723941084626945-MrFx"],
