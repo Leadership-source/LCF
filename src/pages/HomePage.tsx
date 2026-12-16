@@ -13,7 +13,6 @@ import { useInView } from "motion/react";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import "react-lazy-load-image-component/src/effects/blur.css";
 import heroImage from "/hero-background-image.png";
-import aboutImage from "/group-image.jpeg";
 import { hightlight } from "../static-data/data";
 import { useQuery } from "@tanstack/react-query";
 import { getPublishedTeams } from "../api/services/public/teams.service";
@@ -294,21 +293,60 @@ export function AboutSection() {
           </Link>
         </div>
 
-        {/* Right Image */}
-        <div
-          className={`w-full transition-all delay-200 duration-700 lg:w-[700px] ${
-            isInView ? "translate-x-0 opacity-100" : "translate-x-16 opacity-0"
-          }`}
-        >
-          <div className="group overflow-hidden rounded-xl shadow-xl">
-            <LazyLoadImage
-              src={aboutImage}
-              effect="blur"
-              alt="Leadership Conference Forum Team"
-              className="h-auto md:h-[600px] w-full rounded-xl object-cover shadow-xl hover:scale-105"
-            />
-          </div>
-        </div>
+        <FeaturedLeadershipVoices />
+      </div>
+    </section>
+  );
+}
+
+const featuredLeadershipVoices = [
+  {
+    name: "Ammar Mirza CBE",
+    role: "Executive Chair, AmmarM Group",
+    paragraphs: [
+      "Leadership isn’t about the position you hold, but the difference you make. It’s about inspiring others, creating opportunities and empowering people to realise their potential.",
+      "True leadership is measured not by how many people follow you, but by how many you help to lead, succeed and make a difference themselves.",
+    ],
+  },
+  {
+    name: "Professor Mark Simpson",
+    role: "Vice-Chancellor and Chief Executive, Teesside University",
+    paragraphs: [
+      "The most effective leaders inspire confidence, build strong relationships and create opportunities for others to succeed.",
+    ],
+  },
+];
+
+function FeaturedLeadershipVoices() {
+  return (
+    <section
+      aria-labelledby="featured-leadership-voices"
+      className="w-full min-w-0 md:flex-1 lg:w-[700px]"
+    >
+      <h3
+        id="featured-leadership-voices"
+        className="mb-4 text-sm font-bold uppercase tracking-wider text-orange-700"
+      >
+        Leadership Voices
+      </h3>
+      <div className="space-y-4">
+        {featuredLeadershipVoices.map(({ name, role, paragraphs }) => (
+          <figure
+            key={name}
+            className="rounded-xl border border-orange-100 bg-orange-50/70 p-5 shadow-sm sm:p-6"
+          >
+            <QuoteIcon aria-hidden="true" size={22} className="mb-3 text-orange-700" />
+            <blockquote className="space-y-3 text-base leading-relaxed text-gray-900">
+              {paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </blockquote>
+            <figcaption className="mt-4 border-t border-orange-200 pt-3 text-sm">
+              <p className="font-semibold text-purple-950">{name}</p>
+              <p className="mt-1 text-gray-700">{role}</p>
+            </figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   );
