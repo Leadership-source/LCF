@@ -6,6 +6,7 @@ const linkedInCompany = "https://www.linkedin.com/company/leadership-conference-
 const pageSize = 9;
 
 const originals = [
+  ["elizabeth idowu", "/lcf-voices-elizabeth-idowu.jpg"],
   ["pascal fintoni", "/lcf-voices-pascal-fintoni.jpg"],
   ["simon clayton", "/lcf-voices-simon-clayton.jpg"],
   ["andy hadfield", "/lcf-voices-andy-hadfield.png"],
@@ -134,7 +135,8 @@ export default function LeadershipVoicesGallery() {
   });
   const query = normalise(search);
   const all = Array.isArray(data) ? data : [];
-  const quotes = all.filter((q) => normalise(`${q.name} ${q.role} ${q.quote}`).includes(query));
+  const withPhotocards = all.filter((q) => Boolean(artworkFor(q.name)));
+  const quotes = withPhotocards.filter((q) => normalise(`${q.name} ${q.role} ${q.quote}`).includes(query));
   return (
     <section id="leadership-voices" aria-labelledby="leadership-voices-title" className="scroll-mt-24 border-t border-orange-100 bg-orange-50/40 px-4 py-12 sm:px-6 lg:px-12">
       <div className="mx-auto max-w-7xl">
@@ -164,7 +166,7 @@ export default function LeadershipVoicesGallery() {
           <>
             <p role="status" className="my-5 text-sm text-gray-700">
               {quotes.length > 0 ? `Showing ${Math.min(quotes.length, limit)} of ${quotes.length} quotes` :
-                query ? "No quotes match your search." : "No quotes are published yet."}
+                query ? "No quotes match your search." : "No leadership photocards are available yet."}
             </p>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {quotes.slice(0, limit).map((voice) => <VoiceCard key={voice.id} voice={voice} />)}
