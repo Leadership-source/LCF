@@ -10,6 +10,7 @@ import {
   type VolunteerOption,
 } from "../api/services/public/volunteer.service";
 import { getErrorMessage } from "../lib/getErrorMessage";
+import LeadershipVoicesGallery from "./LeadershipVoicesGallery";
 
 type FormErrors = Record<string, string | undefined>;
 
@@ -41,6 +42,7 @@ export default function GetInvolvedPage() {
     <>
       <VolunteerHero />
       <Ready />
+      <LeadershipVoicesGallery />
     </>
   );
 }
@@ -72,6 +74,9 @@ export function VolunteerHero() {
             Share your skills, time, and perspective to help strengthen
             communities and develop future leaders.
           </p>
+          <a href="#leadership-voices" className="inline-flex min-h-11 w-fit items-center rounded-lg border border-white bg-white px-4 py-2 font-semibold text-orange-800 hover:bg-orange-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            Explore Leadership Voices
+          </a>
         </div>
       </div>
     </section>
