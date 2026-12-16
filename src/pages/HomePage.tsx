@@ -12,7 +12,6 @@ import { useEffect, useRef, useState } from "react";
 import { useInView } from "motion/react";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import "react-lazy-load-image-component/src/effects/blur.css";
-import heroImage from "/hero-background-image.png";
 import { hightlight } from "../static-data/data";
 import { useQuery } from "@tanstack/react-query";
 import { getPublishedTeams } from "../api/services/public/teams.service";
@@ -103,7 +102,7 @@ export default function HomePage() {
           </div>
         </>
       )}
-      {/* About */}
+      <WhatsNext />
       <AboutSection />
 
       {/* Highlights */}
@@ -147,153 +146,79 @@ export default function HomePage() {
   );
 }
 
-//hero section
+// Homepage opening
 export function Hero() {
   return (
-    <header className="relative overflow-hidden mt-20">
-      {/* Animated Background */}
-      <div
-        className="absolute inset-0 animate-hero-image bg-cover bg-center"
-        style={{
-          backgroundImage: `url(${heroImage})`,
-        }}
-      />
-
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-black/55" />
-
-      {/* Content */}
-      <div className="relative mx-auto min-h-[520px] lg:min-h-[450px]   flex justify-center items-center text-center  px-4  md:px-8 lg:px-12">
-        <div className="max-w-2xl space-y-4 text-white">
-          <h1
-            className="animate-hero-fade-up text-xl font-bold leading-tight opacity-0 md:text-3xl lg:text-4xl"
-            style={{ animationDelay: "0.2s" }}
-          >
-            Building Leaders,
-            <br />
-            <span className="text-orange-500">Transforming</span> Communities
-          </h1>
-
-          <p
-            className="animate-hero-fade-up max-w-2xl text-sm leading-relaxed text-gray-200 opacity-0 md:text-md md:leading-7"
-            style={{ animationDelay: "0.4s" }}
-          >
-            Leadership Conference Forum (LCF) is a registered charity dedicated
-            to inspiring, developing and connecting current and future leaders
-            through leadership development, mentorship, professional
-            development, networking and collaborative learning. We create
-            opportunities for people to strengthen their leadership capacity,
-            connect with experienced professionals and contribute positively to
-            their communities.
+    <header
+      data-homepage-refresh="2026-12"
+      className="relative isolate mt-20 overflow-hidden border-b border-[#ebdce8] text-[#2a153b]"
+      style={{ background: "radial-gradient(ellipse at 6% 0%, #ffd5b6 0%, transparent 58%), radial-gradient(ellipse at 98% 80%, #dfc9f6 0%, transparent 60%), linear-gradient(118deg, #fff0e4 0%, #fff6ef 44%, #f1e5fb 100%)" }}
+    >
+      <div className="mx-auto grid max-w-7xl items-center gap-9 px-5 py-12 sm:px-8 md:py-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-11 lg:px-12 lg:py-20">
+        <div className="min-w-0">
+          <p className="mb-5 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.19em] text-[#89340f] sm:text-sm">
+            <span aria-hidden="true" className="h-px w-7 shrink-0 bg-[#b84915]" />
+            Inspire. Develop. Connect.
           </p>
-
-          <div
-            className="animate-hero-fade-up flex justify-center flex-col gap-4 opacity-0 sm:flex-row"
-            style={{ animationDelay: "0.6s" }}
+          <h1 className="max-w-[13ch] text-balance font-serif text-[clamp(2.35rem,5vw,4.45rem)] font-semibold leading-[1.08] tracking-tight">
+            Develop as a leader. <span className="text-[#7a377a]">Help others do the same.</span>
+          </h1>
+          <p className="mt-5 max-w-[38rem] text-base leading-relaxed text-[#514056] sm:text-lg">
+            Leadership Conference Forum is a registered charity in England and Wales. We bring
+            emerging and experienced leaders together through mentoring, workshops and networking.
+          </p>
+          <Link
+            to={ROUTES.GETINVOLVE}
+            className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-lg bg-[#a83f10] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#87300c] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#684292]"
           >
-            <Link
-              to={ROUTES.ABOUT}
-              className="rounded-xl bg-orange-500 px-8 py-4 text-center font-semibold text-white transition hover:-translate-y-1 hover:bg-orange-600"
-            >
-              Learn More About Us →
-            </Link>
-
-            <Link
-              to={ROUTES.EVENTS}
-              className="rounded-xl border border-white px-8 py-4 text-center font-semibold text-white transition hover:-translate-y-1 hover:bg-white hover:text-black"
-            >
-              View Upcoming Events
-            </Link>
-          </div>
+            Get Involved <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </div>
+        <AboutPhoto />
       </div>
     </header>
   );
 }
 
-// STATISTIC
-
-// export function StatCard({ icon, value, title }: StatCardProps) {
-//   return (
-//     <div className="flex items-center">
-//       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-100 text-orange-500">
-//         {icon}
-//       </div>
-
-//       <div>
-//         <h3 className="text-lg font-bold text-orange-500 md:text-2xl">
-//           {value}+
-//         </h3>
-
-//         <p className="text-xs font-semibold text-gray-700 md:text-sm">
-//           {title}
-//         </p>
-//       </div>
-//     </div>
-//   );
-// }
-
-//ABOUT SECTION
-export function AboutSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  const isInView = useInView(sectionRef, {
-    once: true,
-    amount: 0.15,
-  });
-
+function WhatsNext() {
   return (
-    <section
-      ref={sectionRef}
-      className="overflow-x-hidden bg-white px-4 py-10 md:px-8 lg:px-12"
-    >
-      <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-10">
-        {/* Left Content */}
-        <div
-          className={`min-w-0 space-y-4 transition-all duration-700 md:space-y-6 ${
-            isInView ? "translate-x-0 opacity-100" : "-translate-x-16 opacity-0"
-          }`}
-        >
-          <span className="text-xs font-bold uppercase tracking-wider text-orange-500 md:text-sm">
-            About Us
-          </span>
-
-          <h2 className="mt-3 text-md font-bold leading-tight text-gray-900 md:text-xl lg:text-3xl">
-            Raising Leaders,
-            <br />
-            Building A Better Society
-          </h2>
-
-          <p className="max-w-lg text-sm  text-gray-600 md:text-md lg:text-lg">
-            Leadership Conference Forum (LCF) is a registered charity in England
-            and Wales dedicated to inspiring, developing and connecting current
-            and future leaders. Based in the United Kingdom, LCF exists to
-            create opportunities for people to develop their leadership
-            potential, strengthen their professional and personal capabilities,
-            and build meaningful connections with experienced leaders,
-            professionals and organisations.
-          </p>
-
-          <p className="max-w-lg text-sm text-gray-600 md:text-md lg:text-lg">
-            Our work focuses on leadership development, mentorship, professional
-            development, networking, collaborative learning and community
-            engagement. Through our programmes, events and partnerships, we aim
-            to create an inclusive platform where emerging and established
-            leaders can learn from one another, share experiences, discuss
-            real-world challenges and develop the skills, confidence and
-            character needed to make a positive contribution to society.
-          </p>
-
-          <Link
-            to={ROUTES.ABOUT}
-            className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-8 py-4 font-semibold text-white transition duration-300 hover:-translate-y-1 hover:bg-orange-600"
-          >
-            Learn More About Us
-            <span>→</span>
+    <section id="whats-next" aria-labelledby="whats-next-title" className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+      <p className="mb-2 text-xs font-bold uppercase tracking-[0.19em] text-[#943c14]">Take your next step</p>
+      <h2 id="whats-next-title" className="font-serif text-3xl font-semibold text-[#2a153b] sm:text-5xl">What’s next at LCF</h2>
+      <div className="mt-7 grid gap-4 sm:grid-cols-2 sm:gap-5">
+        <article className="rounded-2xl border border-[#e8d6f1] bg-[#faf5fd] p-5 sm:p-7">
+          <h3 className="text-xl font-bold text-[#2a153b] sm:text-2xl">Find a mentor</h3>
+          <p className="mt-2 text-[#514056]">Get support with your next step as a leader.</p>
+          <Link to={ROUTES.CONTACT} className="mt-5 inline-flex min-h-10 items-center gap-2 rounded font-semibold text-[#623777] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">
+            Ask about mentoring <ArrowRight size={17} aria-hidden="true" />
           </Link>
-        </div>
+        </article>
+        <article className="rounded-2xl border border-[#efd7c9] bg-[#fff7ef] p-5 sm:p-7">
+          <h3 className="text-xl font-bold text-[#2a153b] sm:text-2xl">Volunteer with LCF</h3>
+          <p className="mt-2 text-[#514056]">Use your skills to support our programmes and community.</p>
+          <a href={ROUTES.GETINVOLVE + "#volunteer"} className="mt-5 inline-flex min-h-10 items-center gap-2 rounded font-semibold text-[#943c14] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">
+            See volunteer roles <ArrowRight size={17} aria-hidden="true" />
+          </a>
+        </article>
+      </div>
+    </section>
+  );
+}
 
-        <AboutPhoto />
+export function AboutSection() {
+  return (
+    <section id="about-us" aria-labelledby="home-about-title" className="border-t border-[#eee3f0] bg-[#faf7fc] px-5 py-12 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-7xl">
+        <p className="mb-2 text-xs font-bold uppercase tracking-[0.19em] text-[#943c14]">About Us</p>
+        <h2 id="home-about-title" className="font-serif text-3xl font-semibold text-[#2a153b] sm:text-4xl">Raising Leaders, Building a Better Society</h2>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#514056] sm:text-lg">
+          Rooted in North East England, we help people build the skills, confidence and connections to lead
+          in their workplaces and communities. Through our programmes, events and partnerships, people
+          at different stages of leadership can learn from one another.
+        </p>
+        <Link to={ROUTES.ABOUT} className="mt-4 inline-flex min-h-11 items-center gap-2 rounded font-semibold text-[#623777] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4">
+          Learn more about LCF <ArrowRight size={17} aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );
@@ -301,17 +226,16 @@ export function AboutSection() {
 
 function AboutPhoto() {
   return (
-    <figure
-      id="about-photo"
-      className="w-full min-w-0 overflow-hidden rounded-xl border border-orange-100 shadow-md"
-    >
+    <figure id="about-photo" className="relative isolate w-full min-w-0 scroll-mt-24 rounded-2xl shadow-[0_14px_32px_rgba(79,42,108,0.17)]">
+      <span aria-hidden="true" className="absolute -bottom-2 -right-2 -z-10 h-[95%] w-[95%] rounded-2xl border border-[#c894d6] bg-[#e6d3f4] sm:-bottom-3 sm:-right-3" />
       <img
         src="/lcf-homepage-original-photo.png"
         alt="Two people standing together at an event"
         width={1000}
         height={582}
         decoding="async"
-        className="block h-auto w-full"
+        fetchPriority="high"
+        className="block h-auto w-full rounded-2xl"
       />
     </figure>
   );
