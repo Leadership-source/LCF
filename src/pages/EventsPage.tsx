@@ -7,7 +7,6 @@ import { useQuery } from "@tanstack/react-query";
 import { getPublicEvents } from "../api/services/public/events.service";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import "react-lazy-load-image-component/src/effects/blur.css";
-import { EventSkeleton } from "../components/EventSkeleton";
 
 //eventcardprops
 type EventCardProps = {
@@ -88,17 +87,9 @@ export function UpcomingEvents() {
     queryFn: getPublicEvents,
   });
 
-  if (isLoading) {
-    return <EventSkeleton />;
-  }
-
-  if (isError) {
-    return (
-      <section className="mx-auto max-w-7xl px-4 py-10 md:px-8 lg:px-12">
-        <p className="text-center text-red-500">Failed to load events.</p>
-      </section>
-    );
-  }
+  const showLaunchDate =
+    selectedCategory === "All Events" &&
+    Date.now() < Date.parse("2027-03-05T00:00:00Z");
 
   // Get unique categories from the events
   const categories = Array.from(
@@ -140,7 +131,20 @@ export function UpcomingEvents() {
       </div>
 
       <div className="space-y-8">
-        {filteredEvents.length > 0 ? (
+        {showLaunchDate && (
+          <article id="lcf-launch" className="rounded-2xl border border-orange-200 bg-orange-50 p-5 sm:p-6">
+            <h3 className="text-lg font-bold text-gray-900 md:text-xl">LCF Official Launch</h3>
+            <p className="mt-2 flex items-center gap-2 text-sm text-gray-700 sm:text-base">
+              <CalendarDays aria-hidden="true" size={18} className="shrink-0 text-orange-700" />
+              <span><time dateTime="2027-03-04">Thursday 4 March 2027</time> (provisional)</span>
+            </p>
+          </article>
+        )}
+        {isLoading ? (
+          <p className="py-5 text-center text-gray-500" role="status">Loading events…</p>
+        ) : isError ? (
+          <p className="py-5 text-center text-red-600">Other events could not be loaded.</p>
+        ) : filteredEvents.length > 0 ? (
           filteredEvents.map((event) => (
             <EventCard
               key={event.id}
@@ -154,11 +158,11 @@ export function UpcomingEvents() {
               description={event.description}
             />
           ))
-        ) : (
+        ) : !showLaunchDate ? (
           <p className="py-10 text-center text-gray-500">
             No events found for this category.
           </p>
-        )}
+        ) : null}
       </div>
     </section>
   );
