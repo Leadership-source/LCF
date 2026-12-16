@@ -303,6 +303,7 @@ const featuredLeadershipVoices = [
   {
     name: "Ammar Mirza CBE",
     role: "Executive Chair, AmmarM Group",
+    image: "/ammar-mirza-leadership-quote.jpg",
     paragraphs: [
       "Leadership isn’t about the position you hold, but the difference you make. It’s about inspiring others, creating opportunities and empowering people to realise their potential.",
       "True leadership is measured not by how many people follow you, but by how many you help to lead, succeed and make a difference themselves.",
@@ -330,7 +331,24 @@ function FeaturedLeadershipVoices() {
         Leadership Voices
       </h3>
       <div className="space-y-4">
-        {featuredLeadershipVoices.map(({ name, role, paragraphs }) => (
+        {featuredLeadershipVoices.map(({ name, role, paragraphs, image }) => image ? (
+          <figure key={name} className="overflow-hidden rounded-xl border border-orange-100 shadow-sm">
+            <a href={image} target="_blank" rel="noopener noreferrer" aria-label={`View ${name}’s quote graphic at full size (opens in a new tab)`}>
+              <img
+                src={image}
+                alt={`Leadership quote by ${name}, ${role}`}
+                loading="lazy"
+                decoding="async"
+                width={1491}
+                height={1055}
+                className="block h-auto w-full"
+              />
+            </a>
+            <figcaption className="sr-only">
+              {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </figcaption>
+          </figure>
+        ) : (
           <figure
             key={name}
             className="rounded-xl border border-orange-100 bg-orange-50/70 p-5 shadow-sm sm:p-6"
