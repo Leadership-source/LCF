@@ -2,10 +2,12 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { getPublishedQuotes, type PublicQuote } from "../api/services/public/quote.service";
 
-const linkedInShowcase = "https://www.linkedin.com/showcase/lcf-leadership-voices/";
+const linkedInCompany = "https://www.linkedin.com/company/leadership-conference-forum/";
 const pageSize = 9;
 
 const originals = [
+  ["kate o'sullivan", "/lcf-voices-kate-osullivan.jpg"],
+  ["maryam shadman-pajouh", "/lcf-voices-maryam-shadman-pajouh.jpg"],
   ["ammar mirza", "/ammar-mirza-leadership-quote.jpg"],
   ["mark simpson", "/lcf-voices-mark-simpson.png"],
   ["wade tovey", "/lcf-voices-wade-tovey.png"],
@@ -93,12 +95,12 @@ function VoiceCard({ voice }: { voice: PublicQuote }) {
         )}
         <div className="mt-auto pt-5">
           <a
-            href={linkedInPost ?? linkedInShowcase}
+            href={linkedInPost ?? linkedInCompany}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-10 items-center text-sm font-semibold text-[#0759a1] underline underline-offset-4 hover:text-[#063969]"
           >
-            {linkedInPost ? "Read the original LinkedIn post" : "More from Leadership Voices on LinkedIn"}
+            {linkedInPost ? "Read the original LinkedIn post" : "More from LCF on LinkedIn"}
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
@@ -163,8 +165,8 @@ export default function LeadershipVoicesGallery() {
             ) : null}
           </>
          )}
-        <a href={linkedInShowcase} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-11 items-center font-semibold text-[#0759a1] underline underline-offset-4">
-          Visit the LCF Leadership Voices LinkedIn page<span className="sr-only"> (opens in a new tab)</span>
+        <a href={linkedInCompany} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-11 items-center font-semibold text-[#0759a1] underline underline-offset-4">
+          Visit LCF’s official LinkedIn page<span className="sr-only"> (opens in a new tab)</span>
         </a>
       </div>
     </section>
