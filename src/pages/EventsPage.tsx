@@ -87,9 +87,9 @@ export function UpcomingEvents() {
     queryFn: getPublicEvents,
   });
 
-  const showLaunchDate =
+  const showLaunchAnnouncement =
     selectedCategory === "All Events" &&
-    Date.now() < Date.parse("2027-03-05T00:00:00Z");
+    Date.now() < Date.parse("2028-01-01T00:00:00Z");
 
   // Get unique categories from the events
   const categories = Array.from(
@@ -131,21 +131,24 @@ export function UpcomingEvents() {
       </div>
 
       <div className="space-y-8">
-        {showLaunchDate && (
+        {showLaunchAnnouncement && (
           <article id="lcf-launch" className="rounded-2xl border border-orange-200 bg-orange-50 p-5 sm:p-6">
             <h3 className="text-lg font-bold text-gray-900 md:text-xl">LCF Official Launch</h3>
             <p className="mt-2 flex items-center gap-2 text-sm text-gray-700 sm:text-base">
               <CalendarDays aria-hidden="true" size={18} className="shrink-0 text-orange-700" />
-              <span><time dateTime="2027-03-04">Thursday 4 March 2027</time> (provisional)</span>
+              <span>2027</span>
+            </p>
+            <p className="mt-2 text-sm text-gray-700 sm:text-base">
+              Further details will be shared in due course.
             </p>
             <a
-              href="/lcf-launch-save-the-date-orange.png"
+              href="/lcf-launch-2027.png"
               className="mt-5 block max-w-md overflow-hidden rounded-xl border border-orange-200 bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-700"
-              aria-label="View the LCF Official Launch save-the-date flyer at full size"
+              aria-label="View the LCF Official Launch 2027 announcement at full size"
             >
               <img
-                src="/lcf-launch-save-the-date-orange.png"
-                alt="LCF Official Launch save-the-date flyer for Thursday 4 March 2027, provisional"
+                src="/lcf-launch-2027.png"
+                alt="LCF Official Launch 2027. Further details will be shared in due course."
                 width={1312}
                 height={1861}
                 decoding="async"
@@ -172,7 +175,7 @@ export function UpcomingEvents() {
               description={event.description}
             />
           ))
-        ) : !showLaunchDate ? (
+        ) : !showLaunchAnnouncement ? (
           <p className="py-10 text-center text-gray-500">
             No events found for this category.
           </p>
